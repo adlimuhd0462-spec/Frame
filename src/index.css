@@ -53,8 +53,10 @@
     box-shadow: none !important;
     border-radius: 0 !important;
     margin: 0 auto !important;
-    width: 148mm !important;
-    max-width: 100vw !important;
+    width: 380px !important;
+    height: 532px !important;
+    max-width: 380px !important;
+    max-height: 532px !important;
     aspect-ratio: 5 / 7 !important;
     break-inside: avoid;
     page-break-inside: avoid;

@@ -212,6 +212,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
     }
 
     const qrPadding = 26;
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(
       sourceCanvas,
       qrMatX + qrPadding,
@@ -219,6 +220,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
       qrMatSize - qrPadding * 2,
       qrMatSize - qrPadding * 2
     );
+    ctx.imageSmoothingEnabled = true;
 
     // Small camera + heart emblem centered neatly below the QR mat
     const badgeY = qrMatY + qrMatSize + 52;
@@ -322,7 +324,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
         </div>
       </div>
 
-      {/* Luxury Boutique 5:7 Wedding Table Card */}
+      {/* Luxury Boutique 5:7 Wedding Table Card (Locked 380px × 532px) */}
       <div
         style={{
           backgroundColor: palette.cardBg,
@@ -331,7 +333,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
             ? 'radial-gradient(circle at 50% 42%, rgba(255,255,255,0.045) 0%, rgba(0,0,0,0) 70%)'
             : 'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.65) 0%, rgba(235,227,213,0.22) 100%)',
         }}
-        className="print-only-card relative w-full aspect-[5/7] rounded-2xl overflow-hidden shadow-[0_18px_50px_rgba(28,25,23,0.12)] select-none"
+        className="print-only-card relative w-[380px] h-[532px] max-w-full mx-auto aspect-[5/7] rounded-2xl overflow-hidden shadow-[0_18px_50px_rgba(28,25,23,0.12)] select-none shrink-0"
       >
         {/* Subtle fine cardstock paper grain */}
         <div
@@ -349,12 +351,12 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
         <div
           aria-hidden="true"
           style={{ borderColor: palette.goldPrimary }}
-          className="pointer-events-none absolute inset-3 sm:inset-3.5 border rounded-[6px]"
+          className="pointer-events-none absolute inset-3 border rounded-[6px]"
         />
         <div
           aria-hidden="true"
           style={{ borderColor: palette.goldSoft }}
-          className="pointer-events-none absolute inset-[17px] sm:inset-[19px] border rounded-[4px]"
+          className="pointer-events-none absolute inset-[17px] border rounded-[4px]"
         />
 
         {/* Corner Botanicals / Editorial Filigree */}
@@ -381,21 +383,21 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
         )}
 
         {/* Card Content */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-between px-7 sm:px-9 py-7 sm:py-8 text-center">
+        <div className="relative z-10 h-full flex flex-col items-center justify-between px-6 py-5 text-center">
           {/* Top Monogram, Event Header & Couple Names */}
           <div className="w-full flex flex-col items-center">
             {/* Couple Monogram Seal */}
             <div
               style={{ borderColor: palette.goldPrimary }}
-              className="w-11 h-11 rounded-full border flex items-center justify-center mb-2.5 relative"
+              className="w-9 h-9 rounded-full border flex items-center justify-center mb-1.5 relative"
             >
               <div
                 style={{ borderColor: palette.goldSoft }}
-                className="w-9 h-9 rounded-full border flex items-center justify-center"
+                className="w-7 h-7 rounded-full border flex items-center justify-center"
               >
                 <span
                   style={{ color: palette.inkPrimary }}
-                  className="font-editorial italic text-sm font-medium tracking-wide"
+                  className="font-editorial italic text-xs font-medium tracking-wide"
                 >
                   {monogram}
                 </span>
@@ -403,21 +405,21 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
             </div>
 
             {/* Decorative Script/Serif Header Badge */}
-            <div className="flex items-center justify-center gap-2.5 max-w-full">
+            <div className="flex items-center justify-center gap-2 max-w-full">
               <span
                 style={{ backgroundColor: palette.goldSoft }}
-                className="h-px w-6 sm:w-8 shrink-0"
+                className="h-px w-5 shrink-0"
                 aria-hidden="true"
               />
               <span
                 style={{ color: palette.goldPrimary }}
-                className="font-editorial italic text-lg sm:text-xl font-medium tracking-wide truncate"
+                className="font-editorial italic text-base font-medium tracking-wide truncate"
               >
                 {headerBadge}
               </span>
               <span
                 style={{ backgroundColor: palette.goldSoft }}
-                className="h-px w-6 sm:w-8 shrink-0"
+                className="h-px w-5 shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -425,7 +427,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
             {/* Couple Names */}
             <h1
               style={{ color: palette.inkPrimary }}
-              className="font-editorial text-[2.25rem] sm:text-[2.65rem] leading-[1.05] font-medium tracking-tight mt-1 text-balance"
+              className="font-editorial text-[1.9rem] leading-[1.04] font-medium tracking-tight mt-0.5 text-balance"
             >
               {event.couple_names}
             </h1>
@@ -434,7 +436,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
             {event.wedding_date && (
               <p
                 style={{ color: palette.inkSecondary }}
-                className="mt-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium"
+                className="mt-1 text-[9px] uppercase tracking-[0.22em] font-medium"
               >
                 {event.wedding_date}
               </p>
@@ -442,24 +444,24 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
           </div>
 
           {/* Center Ornate Champagne-Gold Arch / Double-Bordered QR Frame */}
-          <div className="my-2 flex flex-col items-center">
+          <div className="flex flex-col items-center">
             <div
               style={{
                 backgroundColor: palette.innerSurfaceBg,
                 borderColor: palette.goldPrimary,
               }}
-              className={`p-2 border transition-all ${
+              className={`p-1.5 border transition-all ${
                 styleId === 'minimalist-editorial'
                   ? 'rounded-2xl'
-                  : 'rounded-t-[999px] rounded-b-2xl pt-5 sm:pt-6'
+                  : 'rounded-t-[999px] rounded-b-2xl pt-4'
               }`}
             >
               <div
                 style={{ borderColor: palette.goldSoft }}
-                className={`p-3 sm:p-3.5 border flex flex-col items-center ${
+                className={`p-2.5 border flex flex-col items-center ${
                   styleId === 'minimalist-editorial'
                     ? 'rounded-xl'
-                    : 'rounded-t-[999px] rounded-b-xl pt-4 sm:pt-5'
+                    : 'rounded-t-[999px] rounded-b-xl pt-3.5'
                 }`}
               >
                 <div
@@ -468,21 +470,27 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
                     backgroundColor: palette.qrBoxBg,
                     borderColor: palette.qrBoxBorder,
                   }}
-                  className="p-2.5 sm:p-3 rounded-xl border shadow-xs"
+                  className="p-3 rounded-xl border shadow-xs flex items-center justify-center"
                 >
                   <QRCodeCanvas
                     value={guestWallUrl}
-                    size={512}
+                    size={165}
                     level="H"
                     includeMargin={false}
                     bgColor="#FFFFFF"
                     fgColor="#1C1917"
-                    className="w-[144px] h-[144px] sm:w-[164px] sm:h-[164px] block"
+                    style={{
+                      width: '165px',
+                      height: '165px',
+                      maxWidth: '165px',
+                      maxHeight: '165px',
+                    }}
+                    className="w-[165px] h-[165px] max-w-[165px] max-h-[165px] mx-auto block"
                   />
                 </div>
 
                 {/* Tiny Camera + Heart Emblem Centered Below QR */}
-                <div className="mt-2.5 flex items-center gap-1.5">
+                <div className="mt-2 flex items-center gap-1.5">
                   <Camera
                     className="w-3 h-3"
                     style={{ color: palette.goldPrimary }}
@@ -509,7 +517,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
           <div className="w-full flex flex-col items-center">
             <h2
               style={{ color: palette.inkPrimary }}
-              className="font-editorial text-[1.4rem] sm:text-[1.6rem] leading-tight font-medium text-balance"
+              className="font-editorial text-[1.22rem] leading-tight font-medium text-balance"
             >
               Snap, Share &amp; Celebrate With Us
             </h2>
@@ -520,11 +528,11 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
                 borderColor: palette.goldSoft,
                 color: palette.inkSecondary,
               }}
-              className="mt-2.5 pt-2.5 border-t w-full flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-medium"
+              className="mt-2 pt-2 border-t w-full flex items-center justify-center gap-1.5 text-[9.5px] font-medium"
             >
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 <ScanLine
-                  className="w-3 h-3 shrink-0"
+                  className="w-2.5 h-2.5 shrink-0"
                   style={{ color: palette.goldPrimary }}
                   aria-hidden="true"
                 />
@@ -535,7 +543,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
               </span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 <Camera
-                  className="w-3 h-3 shrink-0"
+                  className="w-2.5 h-2.5 shrink-0"
                   style={{ color: palette.goldPrimary }}
                   aria-hidden="true"
                 />
@@ -546,7 +554,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
               </span>
               <span className="inline-flex items-center gap-1 whitespace-nowrap">
                 <Heart
-                  className="w-3 h-3 shrink-0"
+                  className="w-2.5 h-2.5 shrink-0"
                   style={{ color: palette.goldPrimary }}
                   aria-hidden="true"
                 />
@@ -557,7 +565,7 @@ export function QrStandeeView({ event, theme, onBackToWall }: QrStandeeViewProps
             {/* Subtle Hashtag Footer */}
             <p
               style={{ color: palette.goldPrimary }}
-              className="mt-2.5 font-editorial italic text-base sm:text-lg font-medium tracking-wide"
+              className="mt-1.5 font-editorial italic text-sm font-medium tracking-wide"
             >
               {hashtag}
             </p>
@@ -733,7 +741,7 @@ function BotanicalCorner({
     <svg
       viewBox="0 0 140 140"
       aria-hidden="true"
-      className={`pointer-events-none absolute w-24 h-24 sm:w-28 sm:h-28 opacity-90 ${posClass}`}
+      className={`pointer-events-none absolute w-20 h-20 opacity-90 ${posClass}`}
     >
       {/* Delicate gold stem */}
       <path
