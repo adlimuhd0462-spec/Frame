@@ -1,0 +1,6 @@
+{
+  "name": "VowFrame — Live Wedding Photo & Video QR Wall",
+  "description": "Mobile-first live wedding photo and 15-second video QR wall for wedding guests, printable table QR standees, and couple moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
