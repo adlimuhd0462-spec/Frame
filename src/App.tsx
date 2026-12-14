@@ -252,8 +252,8 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F2EFE9] md:py-0">
-      <main className="mx-auto max-w-[520px] min-h-screen bg-[#FAF8F5] text-stone-800 md:border-x md:border-stone-200/80 md:shadow-[0_0_50px_rgba(28,25,23,0.04)] flex flex-col">
+    <div className="min-h-screen bg-[#F2EFE9] md:py-0 print:bg-white print:min-h-0">
+      <main className="print-shell mx-auto max-w-[520px] min-h-screen bg-[#FAF8F5] text-stone-800 md:border-x md:border-stone-200/80 md:shadow-[0_0_50px_rgba(28,25,23,0.04)] flex flex-col">
         {route.mode === 'admin' ? (
           <AdminEditorView
             initialEvent={activeEvent}
