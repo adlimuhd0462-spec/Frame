@@ -27,7 +27,6 @@
 @media print {
   @page {
     margin: 0;
-    size: auto;
   }
 
   html,
@@ -80,16 +79,16 @@
   }
 
   .print-only-card[data-print-size="a5"] .print-qr-canvas {
-    width: 38mm !important;
-    height: 38mm !important;
-    max-width: 38mm !important;
-    max-height: 38mm !important;
+    width: 46mm !important;
+    height: 46mm !important;
+    max-width: 46mm !important;
+    max-height: 46mm !important;
   }
 
   .print-only-card[data-print-size="a3"] .print-qr-canvas {
-    width: 85mm !important;
-    height: 85mm !important;
-    max-width: 85mm !important;
-    max-height: 85mm !important;
+    width: 82mm !important;
+    height: 82mm !important;
+    max-width: 82mm !important;
+    max-height: 82mm !important;
   }
 }
