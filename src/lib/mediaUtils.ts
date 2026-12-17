@@ -149,3 +149,31 @@ export function formatRelativeMemoryTime(isoDate: string): string {
     return '';
   }
 }
+
+export function extractMediaUrls(mediaUrl: string, mediaUrls?: string[]): string[] {
+  if (Array.isArray(mediaUrls) && mediaUrls.length > 0) {
+    return mediaUrls.filter(Boolean);
+  }
+  const trimmed = mediaUrl.trim();
+  if (trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        const clean = parsed.filter((u): u is string => typeof u === 'string' && u.length > 0);
+        if (clean.length > 0) return clean;
+      }
+    } catch {
+      // Fallback to raw URL
+    }
+  }
+  return trimmed ? [trimmed] : [];
+}
+
+export function formatVideoDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '0:15';
+  const rounded = Math.round(seconds);
+  const mins = Math.floor(rounded / 60);
+  const secs = rounded % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+

@@ -251,9 +251,17 @@ export default function App() {
     [uploads, lightboxUploadId]
   );
 
+  const isWideFeed = route.mode === 'feed' && !eventNotFound;
+
   return (
     <div className="min-h-screen bg-[#F2EFE9] md:py-0 print:bg-white print:min-h-0">
-      <main className="print-shell mx-auto max-w-[520px] min-h-screen bg-[#FAF8F5] text-stone-800 md:border-x md:border-stone-200/80 md:shadow-[0_0_50px_rgba(28,25,23,0.04)] flex flex-col">
+      <main
+        className={`print-shell mx-auto min-h-screen bg-[#FAF8F5] text-stone-800 flex flex-col ${
+          isWideFeed
+            ? 'w-full max-w-[1200px] xl:border-x xl:border-stone-200/80 xl:shadow-[0_0_50px_rgba(28,25,23,0.04)]'
+            : 'max-w-[520px] md:border-x md:border-stone-200/80 md:shadow-[0_0_50px_rgba(28,25,23,0.04)]'
+        }`}
+      >
         {route.mode === 'admin' ? (
           <AdminEditorView
             initialEvent={activeEvent}
@@ -265,7 +273,7 @@ export default function App() {
             onBackToWall={() => navigate(route.slug || activeEvent.event_slug, 'feed')}
           />
         ) : eventNotFound && !loading ? (
-          <div className="px-6 py-16 text-center my-auto space-y-5">
+          <div className="px-6 py-16 text-center my-auto space-y-5 max-w-[520px] mx-auto">
             <h1 className="font-editorial text-3xl font-medium text-stone-900">
               Wedding Wall Not Found
             </h1>
@@ -307,25 +315,29 @@ export default function App() {
           />
         ) : (
           <>
-            <EventHeader
-              event={activeEvent}
-              theme={theme}
-              totalCount={uploads.length}
-              photoCount={photoCount}
-              videoCount={videoCount}
-              filter={filter}
-              onFilterChange={setFilter}
-              onOpenUpload={() => setIsUploadOpen(true)}
-              onOpenQrView={() => navigate(route.slug || activeEvent.event_slug, 'qr')}
-            />
+            <div className="w-full max-w-[520px] mx-auto">
+              <EventHeader
+                event={activeEvent}
+                theme={theme}
+                totalCount={uploads.length}
+                photoCount={photoCount}
+                videoCount={videoCount}
+                filter={filter}
+                onFilterChange={setFilter}
+                onOpenUpload={() => setIsUploadOpen(true)}
+                onOpenQrView={() => navigate(route.slug || activeEvent.event_slug, 'qr')}
+              />
+            </div>
 
             {loadError && (
-              <div className="mx-4 mt-4 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                {loadError}
+              <div className="mx-auto w-full max-w-[520px] px-4 mt-4">
+                <div className="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                  {loadError}
+                </div>
               </div>
             )}
 
-            <div className="flex-1">
+            <div className="flex-1 w-full">
               <GalleryGrid
                 uploads={filteredUploads}
                 likedIds={likedIds}
@@ -337,7 +349,7 @@ export default function App() {
               />
             </div>
 
-            <footer className="no-print px-5 py-6 mt-auto border-t border-stone-200/70 flex items-center justify-between gap-4 text-xs text-stone-500">
+            <footer className="no-print w-full max-w-[520px] mx-auto px-5 py-6 mt-auto border-t border-stone-200/70 flex items-center justify-between gap-4 text-xs text-stone-500">
               <span className="truncate">{activeEvent.couple_names}</span>
               <div className="flex items-center gap-4 shrink-0">
                 <button

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Heart, X } from 'lucide-react';
 import type { WeddingUpload } from '../types';
-import { formatRelativeMemoryTime } from '../lib/mediaUtils';
+import { extractMediaUrls, formatRelativeMemoryTime } from '../lib/mediaUtils';
 
 interface LightboxModalProps {
   upload: WeddingUpload | null;
@@ -20,40 +20,72 @@ export function LightboxModal({
   onSelectUpload,
   onToggleLike,
 }: LightboxModalProps) {
+  const [photoIdx, setPhotoIdx] = useState(0);
+
   const currentIndex = upload ? uploads.findIndex((u) => u.id === upload.id) : -1;
-  const hasPrev = currentIndex > 0;
-  const hasNext = currentIndex >= 0 && currentIndex < uploads.length - 1;
+  const hasPrevMemory = currentIndex > 0;
+  const hasNextMemory = currentIndex >= 0 && currentIndex < uploads.length - 1;
+
+  const photoUrls = useMemo(
+    () => (upload && upload.media_type === 'image' ? extractMediaUrls(upload.media_url, upload.media_urls) : []),
+    [upload]
+  );
+
+  useEffect(() => {
+    setPhotoIdx(0);
+  }, [upload?.id]);
 
   useEffect(() => {
     if (!upload) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft' && hasPrev) onSelectUpload(uploads[currentIndex - 1]);
-      if (e.key === 'ArrowRight' && hasNext) onSelectUpload(uploads[currentIndex + 1]);
+      if (e.key === 'ArrowLeft') {
+        if (photoUrls.length > 1 && photoIdx > 0) {
+          setPhotoIdx((i) => i - 1);
+        } else if (hasPrevMemory) {
+          onSelectUpload(uploads[currentIndex - 1]);
+        }
+      }
+      if (e.key === 'ArrowRight') {
+        if (photoUrls.length > 1 && photoIdx < photoUrls.length - 1) {
+          setPhotoIdx((i) => i + 1);
+        } else if (hasNextMemory) {
+          onSelectUpload(uploads[currentIndex + 1]);
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [upload, currentIndex, hasPrev, hasNext, uploads, onClose, onSelectUpload]);
+  }, [upload, currentIndex, hasPrevMemory, hasNextMemory, uploads, photoUrls.length, photoIdx, onClose, onSelectUpload]);
 
   if (!upload) return null;
 
   const timeLabel = formatRelativeMemoryTime(upload.created_at);
+  const guestDisplayName = upload.guest_name?.trim() || 'Anonymous Guest';
+  const activePhotoUrl = photoUrls[photoIdx] || upload.media_url;
 
   return (
     <div
       className="fixed inset-0 z-50 bg-stone-950/95 text-[#FAF8F5] flex flex-col justify-between"
       role="dialog"
       aria-modal="true"
-      aria-label={`Memory shared by ${upload.guest_name}`}
+      aria-label={`Memory shared by ${guestDisplayName}`}
       onClick={onClose}
     >
       <div
         className="px-4 py-3 flex items-center justify-between gap-3 border-b border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-white truncate">{upload.guest_name}</p>
-          {timeLabel && <p className="text-xs text-stone-400">{timeLabel}</p>}
+        <div className="min-w-0 flex items-center gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-white truncate">{guestDisplayName}</p>
+            {timeLabel && <p className="text-xs text-stone-400">{timeLabel}</p>}
+          </div>
+          {photoUrls.length > 1 && (
+            <span className="text-xs text-stone-400 tabular-nums shrink-0">
+              {photoIdx + 1} / {photoUrls.length}
+            </span>
+          )}
         </div>
 
         <button
@@ -70,11 +102,17 @@ export function LightboxModal({
         className="relative flex-1 flex items-center justify-center px-3 py-4 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {hasPrev && (
+        {(hasPrevMemory || (photoUrls.length > 1 && photoIdx > 0)) && (
           <button
             type="button"
-            onClick={() => onSelectUpload(uploads[currentIndex - 1])}
-            aria-label="Previous memory"
+            onClick={() => {
+              if (photoUrls.length > 1 && photoIdx > 0) {
+                setPhotoIdx((i) => i - 1);
+              } else if (hasPrevMemory) {
+                onSelectUpload(uploads[currentIndex - 1]);
+              }
+            }}
+            aria-label="Previous"
             className="absolute left-3 z-10 min-h-[44px] min-w-[44px] rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/75 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -93,18 +131,24 @@ export function LightboxModal({
           />
         ) : (
           <img
-            src={upload.media_url}
-            alt={upload.caption || `Wedding photo by ${upload.guest_name}`}
+            src={activePhotoUrl}
+            alt={upload.caption || `Wedding photo by ${guestDisplayName}`}
             referrerPolicy="no-referrer"
             className="max-h-[72vh] max-w-full object-contain rounded-xl"
           />
         )}
 
-        {hasNext && (
+        {(hasNextMemory || (photoUrls.length > 1 && photoIdx < photoUrls.length - 1)) && (
           <button
             type="button"
-            onClick={() => onSelectUpload(uploads[currentIndex + 1])}
-            aria-label="Next memory"
+            onClick={() => {
+              if (photoUrls.length > 1 && photoIdx < photoUrls.length - 1) {
+                setPhotoIdx((i) => i + 1);
+              } else if (hasNextMemory) {
+                onSelectUpload(uploads[currentIndex + 1]);
+              }
+            }}
+            aria-label="Next"
             className="absolute right-3 z-10 min-h-[44px] min-w-[44px] rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/75 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />

@@ -28,6 +28,7 @@ export interface WeddingUpload {
   guest_name: string;
   caption: string | null;
   media_url: string;
+  media_urls?: string[];
   media_type: MediaType;
   storage_path: string;
   likes_count: number;
